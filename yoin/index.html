@@ -1,2 +1,54 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YOIN</title></head><body><main><h1>YOIN</h1><p>このページは公開準備中です。</p></main></body></html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#702b3b">
+<title>YOIN｜自分らしい出会いを</title>
+<style>
+:root{--wine:#702b3b;--cream:#f4eadc;--paper:#fffaf4;--ink:#30272a;--muted:#76696a;--line:#eadbd0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;line-height:1.7}
+header{padding:18px max(22px,calc((100% - 1050px)/2));background:#fffaf4;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.logo{font:700 29px Georgia,serif;letter-spacing:.18em;color:var(--wine)}.wrap{max-width:1050px;margin:auto;padding:0 22px}
+.hero{background:var(--cream);padding:76px 0}.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.25;margin:12px 0}.eyebrow{letter-spacing:.18em;color:var(--wine);font-size:12px;font-weight:800}
+p{color:var(--muted)}.btn{border:0;border-radius:99px;background:var(--wine);color:white;padding:13px 24px;font-weight:700;font-size:15px;cursor:pointer}
+section{padding:58px 0}.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px}
+.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:13px;font-weight:700}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fffdfa;font:inherit}
+.check{display:flex;gap:9px;font-size:13px;margin:13px 0}.check input{margin-top:5px;accent-color:var(--wine)}
+.note{background:#f8eee7;border-radius:11px;padding:12px;font-size:12px;color:#694a4b}
+.status{display:none;padding:12px;border-radius:10px;margin:12px 0;font-size:13px}.status.ok{display:block;background:#edf4ed;color:#31563a}.status.err{display:block;background:#f9e9e6;color:#813b36}
+.profile{display:none}.profile.show{display:block}.profile p{font-size:14px}.muted{font-size:13px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:48px 0}}
+</style></head>
+<body>
+<header><div class="logo">YOIN</div><span class="muted">Meet with intention.</span></header>
+<div class="hero"><div class="wrap"><div class="eyebrow">YOUR PACE, YOUR CONNECTION</div><h1>自分らしい出会いを、<br>もっと自然に。</h1><p>遊び目的でも、相手を雑に扱わない。<br>お互いの気持ちと希望を大切にする、大人のための出会いのデモです。</p><a href="#register"><button class="btn" type="button">デモ登録へ</button></a></div></div>
+<section><div class="wrap grid"><div><h2>出会いに、ちゃんと意思を。</h2><p>一度きりでも、継続的でも。最初に希望を共有し、お互いを尊重できるつながりを目指します。</p><div class="note">このサイトは動作確認用のデモです。実際のマッチング、メッセージ送信、本人確認は行いません。</div><h3>安心のために</h3><p>18歳未満は利用できません。実在のパスワードや個人情報は入力しないでください。</p></div>
+<div id="register" class="card"><div id="formArea"><h2>デモ会員登録</h2><p class="muted">架空の情報で入力してください。</p><form id="signup" novalidate>
+<div class="field"><label for="nickname">ニックネーム</label><input id="nickname" required maxlength="20" placeholder="例：Yuki"></div>
+<div class="field"><label for="email">メールアドレス（デモ用）</label><input id="email" type="email" required placeholder="demo@example.com"></div>
+<div class="field"><label for="age">年齢</label><input id="age" type="number" inputmode="numeric" min="18" max="99" required placeholder="例：20"></div>
+<div class="field"><label for="area">活動エリア</label><select id="area" required><option value="">選択してください</option><option>北海道・東北</option><option>関東</option><option>中部</option><option>関西</option><option>中国・四国</option><option>九州・沖縄</option></select></div>
+<div class="field"><label for="purpose">希望する関係性</label><select id="purpose" required><option value="">選択してください</option><option>まずは会話から</option><option>一度きりの出会い</option><option>継続的な関係</option><option>どちらでも</option></select></div>
+<div class="field"><label for="password">デモ用パスワード</label><input id="password" type="password" minlength="8" required placeholder="8文字以上"><span class="muted">実際に使っているパスワードは入力しないでください。</span></div>
+<label class="check"><input id="adult" type="checkbox"><span>私は18歳以上です。</span></label>
+<label class="check"><input id="consent" type="checkbox"><span>デモであり、入力情報がこのブラウザ内に保存されることを理解しました。</span></label>
+<button class="btn" id="signupButton" type="button" style="width:100%">デモ会員登録する</button><div id="status" class="status" role="status" aria-live="polite"></div>
+</form></div><div id="profile" class="profile"><div class="status ok" style="display:block">✓ デモ会員登録が完了しました！</div><h2>登録プロフィール</h2><div id="profileText"></div><button id="delete" class="btn" type="button">登録データを削除</button></div></div></div></section>
+<footer class="wrap muted" style="padding-bottom:35px">YOIN Prototype — not a live matching service.</footer>
+<script>
+(()=>{const $=id=>document.getElementById(id),form=$('signup'),status=$('status');
+function show(data){$('profileText').replaceChildren();[['ニックネーム',data.nickname],['メールアドレス',data.email],['年齢',data.age+'歳'],['活動エリア',data.area],['希望する関係性',data.purpose]].forEach(([k,v])=>{const p=document.createElement('p');p.textContent=k+'：'+v;$('profileText').appendChild(p)});$('formArea').style.display='none';$('profile').classList.add('show');$('profile').scrollIntoView({behavior:'smooth',block:'center'});}
+function fail(message,id){status.textContent=message;status.className='status err';if(id)$(id).focus();}
+$('signupButton').addEventListener('click',()=>{status.textContent='';status.className='status';const ids=['nickname','email','age','area','purpose','password'];for(const id of ids){if(!$(id).value.trim())return fail('未入力の項目があります。すべて入力してください。',id)}
+const age=Number($('age').value),email=$('email').value.trim(),password=$('password').value;
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail('メールアドレスの形式を確認してください。','email');
+if(!Number.isInteger(age)||age<18||age>99)return fail('年齢は18〜99歳で入力してください。','age');
+if(password.length<8)return fail('デモ用パスワードは8文字以上にしてください。','password');
+if(!$('adult').checked||!$('consent').checked)return fail('2つの確認項目にチェックしてください。');
+const data={nickname:$('nickname').value.trim(),email,age,area:$('area').value,purpose:$('purpose').value};let saved=false;try{localStorage.setItem('yoin_demo_member',JSON.stringify(data));saved=true}catch(e){}
+show(data);if(!saved){const n=document.createElement('p');n.textContent='このブラウザでは保存できませんでした。画面を閉じると登録内容は消えます。';$('profile').appendChild(n)}
+});
+$('delete').addEventListener('click',()=>{try{localStorage.removeItem('yoin_demo_member')}catch(e){}$('profile').classList.remove('show');$('profile').style.display='none';$('formArea').style.display='block';form.reset();status.className='status';$('register').scrollIntoView({behavior:'smooth'});});
+try{const saved=localStorage.getItem('yoin_demo_member');if(saved)show(JSON.parse(saved))}catch(e){}
+})();
+</script></body></html>
