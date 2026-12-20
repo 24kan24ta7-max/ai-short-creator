@@ -57,7 +57,7 @@ const purposeLabels={chat_first:'まずは会話から',one_time:'一度きり�
 function message(text,kind='ok'){status.textContent=text;status.className='status '+kind;}
 function setMode(next){mode=next;const signup=mode==='signup';$('authTitle').textContent=signup?'YOINに登録':'YOINにログイン';$('authDescription').textContent=signup?'メールアドレスとパスワードでアカウントを作成します。':'登録済みのメールアドレスとパスワードを入力してください。';['nickname','age','area','purpose'].forEach(id=>$(id).required=signup);$('adultRow').hidden=!signup;$('termsRow').hidden=!signup;$('adult').required=signup;$('consent').required=signup;$('submitButton').textContent=signup?'アカウントを作成':'ログイン';$('modeSwitch').textContent=signup?'すでにアカウントをお持ちの方はこちら（ログイン）':'新しくアカウントを作成する';$('password').autocomplete=signup?'new-password':'current-password';status.className='status';}
 function showMember(user,profile){$('authArea').hidden=true;$('memberArea').hidden=false;$('memberText').replaceChildren();const rows=[['メールアドレス',user.email||''],['ニックネーム',profile?.nickname||'プロフィール未登録'],['年齢',profile?.age?profile.age+'歳':'未登録'],['活動エリア',profile?.area||'未登録'],['希望する関係性',purposeLabels[profile?.intention]||'未登録']];rows.forEach(([k,v])=>{const p=document.createElement('p');p.textContent=k+'：'+v;$('memberText').appendChild(p)});}
-async function loadMember(user){const {data,error}=await client.from('profiles').select('nickname,age,area,intention').eq('user_id',user.id).maybeSingle();if(error){message('ログインしましたがプロフィールを読み込めませんでした：'+error.message,'err');showMember(user,null);return;}showMember(user,data);}
+async function loadMember(user){const {data,error}=await client.from('profiles').select('nickname,age,area,intention').eq('user_id',user.id).maybeSingle();if(error){message('ログインしましたがプロフィールを読み込めませんでした：'+error.message,'err');showMember(user,null);return;}let savedProfile=data;if(!savedProfile){const meta=user.user_metadata||{};if(meta.nickname&&Number.isInteger(Number(meta.age))&&meta.area&&purposeLabels[meta.intention]){const row={user_id:user.id,nickname:String(meta.nickname).slice(0,20),age:Number(meta.age),area:String(meta.area),intention:meta.intention};const {data:created,error:createError}=await client.from('profiles').upsert(row).select('nickname,age,area,intention').single();if(createError){message('プロフィール保存に失敗しました：'+createError.message,'err');}else savedProfile=created;}}showMember(user,savedProfile);}
 $('authForm').addEventListener('submit',async e=>{
 e.preventDefault();if(busy)return;busy=true;$('submitButton').disabled=true;status.className='status';
 try{
@@ -65,10 +65,10 @@ const email=$('email').value.trim(),password=$('password').value;
 if(mode==='signup'){
 const age=Number($('age').value);if(!Number.isInteger(age)||age<18||age>99)throw new Error('年齢は18〜99歳で入力してください。');
 if(!$('adult').checked||!$('consent').checked)throw new Error('年齢と利用内容の確認にチェックしてください。');
-const {data,error}=await client.auth.signUp({email,password});if(error)throw error;
+const signupMeta={nickname:$('nickname').value.trim(),age,area:$('area').value,intention:$('purpose').value};const {data,error}=await client.auth.signUp({email,password,options:{data:signupMeta}});if(error)throw error;
 if(!data.user)throw new Error('アカウントを作成できませんでした。');
 if(!data.session){message('確認メールを送信しました。メール内のリンクを開いて登録を完了してください。確認後、この画面からログインできます。');return;}
-const profile={user_id:data.user.id,nickname:$('nickname').value.trim(),age,area:$('area').value,intention:$('purpose').value};
+const profile={user_id:data.user.id,...signupMeta};
 const {error:profileError}=await client.from('profiles').insert(profile);if(profileError)throw profileError;
 message('アカウントとプロフィールを作成しました。');await loadMember(data.user);
 }else{
