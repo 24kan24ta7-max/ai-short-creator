@@ -50,6 +50,59 @@ section{padding:58px 0}.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:28
 .bubble.mine{align-self:flex-end;background:var(--wine);color:white}
 .chat-compose{display:flex;gap:8px}.chat-compose input{flex:1;min-width:0}
 @media(max-width:720px){.member-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.app-panel{padding:14px}.chat-layout{grid-template-columns:1fr}.chat-list{max-height:150px}}
+
+/* YOIN usability redesign */
+@media(min-width:721px){
+ .grid:has(#memberArea:not([hidden])){display:block}
+ .grid:has(#memberArea:not([hidden]))>div:first-child{display:none}
+ #register:has(#memberArea:not([hidden])){width:100%;max-width:none;padding:28px;background:transparent;border:0}
+ #memberArea .profile-layout{grid-template-columns:minmax(260px,.72fr) minmax(420px,1.28fr);gap:22px}
+ #memberArea .app-shell{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:stretch;min-height:560px}
+ #memberArea .app-tabs{display:flex;flex-direction:column;gap:6px;padding:18px 12px;border:0;border-right:1px solid var(--line);background:#f8f1eb;overflow:visible}
+ #memberArea .app-tabs button{text-align:left;width:100%;border-radius:10px;padding:13px 15px}
+ #memberArea .app-panel{padding:28px;min-width:0}
+}
+#memberArea .member-cards{grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px}
+#memberArea .member-card{box-shadow:0 2px 10px rgba(48,39,42,.035)}
+#memberArea .member-cover{height:145px}
+#memberArea .app-panel>h3{font-size:23px;margin:0 0 6px}
+#memberArea .app-empty{padding:54px 20px;background:#fffdfa}
+#memberArea .app-toolbar{padding:14px;background:#faf5ef;border-radius:14px}
+#memberArea .app-toolbar input{flex:1;min-width:210px}
+#memberArea .chat-layout{grid-template-columns:minmax(210px,.75fr) minmax(0,1.6fr);min-height:490px;gap:18px}
+#memberArea .chat-list{max-height:560px}
+#memberArea .chat-person{padding:18px 15px;font-size:15px}
+#memberArea .chat-room{padding:20px;min-height:490px}
+#memberArea .chat-messages{max-height:none;min-height:320px;padding:16px 4px}
+#memberArea .bubble{font-size:14px;padding:11px 15px}
+#memberArea .chat-compose input{min-height:48px}
+#memberArea .chat-compose .btn{white-space:nowrap}
+.yoin-person-row{display:flex;align-items:center;gap:18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff;margin:12px 0}
+.yoin-person-avatar{width:76px;height:76px;flex:0 0 76px;border-radius:50%;overflow:hidden;background:#f1e3da;display:grid;place-items:center;color:var(--wine);font:32px Georgia,serif}
+.yoin-person-avatar img{width:100%;height:100%;object-fit:cover}
+.yoin-person-info{flex:1;min-width:0}
+.yoin-person-info h4{margin:0;font-size:17px}
+.yoin-person-info p{margin:3px 0;font-size:13px}
+.yoin-person-actions{display:flex;gap:8px;flex-wrap:wrap}
+.yoin-section-note{font-size:13px;color:var(--muted);margin:0 0 18px}
+@media(max-width:720px){
+ #memberArea .profile-layout{grid-template-columns:1fr}
+ #memberArea .app-shell{border-radius:16px;overflow:visible}
+ #memberArea .app-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;overflow:visible}
+ #memberArea .app-tabs button{white-space:normal;text-align:center;border-radius:12px;padding:13px 8px;background:#fff;border:1px solid var(--line);font-size:13px}
+ #memberArea .app-tabs button.active{background:var(--wine);border-color:var(--wine)}
+ #memberArea .app-panel{padding:16px}
+ #memberArea .member-cards{grid-template-columns:1fr}
+ #memberArea .member-cover{height:170px}
+ #memberArea .chat-layout{grid-template-columns:1fr;min-height:0}
+ #memberArea .chat-list{display:flex;max-height:none;overflow-x:auto;gap:8px;padding:8px}
+ #memberArea .chat-person{flex:0 0 130px;border:1px solid var(--line);border-radius:12px;text-align:center;padding:14px 8px}
+ #memberArea .chat-room{min-height:420px;padding:14px}
+ #memberArea .chat-messages{min-height:260px}
+ .yoin-person-row{align-items:flex-start;gap:12px;padding:13px}
+ .yoin-person-avatar{width:58px;height:58px;flex-basis:58px}
+ .yoin-person-actions{margin-top:8px}
+}
 </style></head>
 <body>
 <header><div class="logo">YOIN</div><nav><a href="#concept">コンセプト</a><a href="#安心">安心への取り組み</a><a href="#faq">FAQ</a></nav><span class="muted">Meet with intention.</span></header>
@@ -164,7 +217,7 @@ async function loadTab(tab){
  if(tab==='views'){const {data,error}=await client.from('profile_views').select('viewer_id,created_at').eq('viewed_user_id',currentUser.id).order('created_at',{ascending:false}).limit(100);if(error){appContent.innerHTML='<div class="app-empty">'+esc(error.message)+'</div>';return;}renderPeople(data||[],'あなたのプロフィールを見た人');}
  if(tab==='notifications'){const {data,error}=await client.from('notifications').select('id,actor_id,kind,created_at,read_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(100);if(error){appContent.innerHTML='<div class="app-empty">'+esc(error.message)+'</div>';return;}appContent.innerHTML='<h3>通知</h3>'+(data||[]).map(n=>'<div class="small-card" style="margin:8px 0"><b>'+({like:'いいねが届きました',match:'マッチングしました',message:'新しいメッセージ'}[n.kind]||'お知らせ')+'</b><p>'+new Date(n.created_at).toLocaleString('ja-JP')+'</p></div>').join('')||'<div class="app-empty">通知はまだありません。</div>';await client.from('notifications').update({read_at:new Date().toISOString()}).eq('user_id',currentUser.id).is('read_at',null);}
 }
-function renderPeople(rows,title){const ids=[...new Set(rows.map(x=>x.from_user_id))];const people=ids.map(id=>memberCache.find(p=>p.user_id===id)).filter(Boolean);appContent.innerHTML='<h3>'+title+'</h3>'+(people.length?'<div class="member-cards">'+people.map(p=>'<article class="member-card"><div class="member-cover">'+esc((p.nickname||'Y').slice(0,1))+'</div><div class="member-card-body"><h3>'+esc(p.nickname)+' ・ '+esc(p.age)+'歳</h3><p>'+esc(p.area||'')+'</p><button class="mini-btn" data-open="'+p.user_id+'">プロフィールを見る</button></div></article>').join('')+'</div>':'<div class="app-empty">まだありません。</div>');appContent.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>showProfile(b.dataset.open));}
+function renderPeople(rows,title){const ids=[...new Set(rows.map(x=>x.from_user_id))];const people=ids.map(id=>memberCache.find(p=>p.user_id===id)).filter(Boolean);appContent.innerHTML='<h3>'+title+'</h3><p class="yoin-section-note">一人ずつプロフィールを確認できます。気になる相手にはここからアクションできます。</p>'+(people.length?people.map(p=>'<article class="yoin-person-row"><div class="yoin-person-avatar">'+(p.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="">':esc((p.nickname||'Y').slice(0,1)))+'</div><div class="yoin-person-info"><h4>'+esc(p.nickname||'ユーザー')+' ・ '+esc(p.age||'')+'歳</h4><p>'+esc(p.area||'エリア未設定')+' ・ '+esc(purposeText(p.intention))+'</p><p>'+esc((p.bio||'自己紹介はまだありません。').slice(0,90))+'</p><div class="yoin-person-actions"><button class="mini-btn" data-open="'+p.user_id+'">プロフィールを見る</button><button class="mini-btn" data-likeback="'+p.user_id+'">♡ いいねを返す</button></div></div></article>').join(''):'<div class="app-empty">まだありません。相手からいいねや足あとが届くと、ここに表示されます。</div>');appContent.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>showProfile(b.dataset.open));appContent.querySelectorAll('[data-likeback]').forEach(b=>b.onclick=()=>sendLike(b.dataset.likeback,b));}
 function renderMatchCards(){const cards=matchCache.map(m=>{const id=m.user_one_id===currentUser.id?m.user_two_id:m.user_one_id;const p=memberCache.find(x=>x.user_id===id);return p?'<article class="member-card"><div class="member-cover">'+esc((p.nickname||'Y').slice(0,1))+'</div><div class="member-card-body"><h3>'+esc(p.nickname)+'</h3><p>'+esc(p.area||'')+'</p><button class="btn" data-chat="'+m.id+'">メッセージする</button></div></article>':''}).join('');appContent.innerHTML='<h3>マッチング</h3>'+(cards?'<div class="member-cards">'+cards+'</div>':'<div class="app-empty">まだマッチングしていません。気になる相手にいいねを送ってみましょう。</div>');appContent.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>{switchTab('messages');currentChatMatch=b.dataset.chat;renderChat();});}
 async function renderChat(){if(!matchCache.length){appContent.innerHTML='<div class="app-empty">マッチングした相手とのメッセージがここに表示されます。</div>';return;}const selected=matchCache.find(m=>m.id===currentChatMatch)||matchCache[0];currentChatMatch=selected.id;const other=selected.user_one_id===currentUser.id?selected.user_two_id:selected.user_one_id;const p=memberCache.find(x=>x.user_id===other);const {data:msgs,error}=await client.from('messages').select('id,sender_id,body,created_at').eq('match_id',selected.id).order('created_at');appContent.innerHTML='<h3>メッセージ</h3><div class="chat-layout"><div class="chat-list">'+matchCache.map(m=>{const id=m.user_one_id===currentUser.id?m.user_two_id:m.user_one_id;const person=memberCache.find(x=>x.user_id===id);return '<button class="chat-person '+(m.id===selected.id?'active':'')+'" data-select="'+m.id+'">'+esc(person?.nickname||'ユーザー')+'</button>';}).join('')+'</div><div class="chat-room"><b>'+esc(p?.nickname||'マッチ相手')+'</b><div class="chat-messages" id="chatMessages">'+(error?'<p>'+esc(error.message)+'</p>':(msgs||[]).map(m=>'<div class="bubble '+(m.sender_id===currentUser.id?'mine':'')+'">'+esc(m.body)+'</div>').join(''))+'</div><form class="chat-compose" id="chatForm"><input id="chatInput" maxlength="2000" placeholder="メッセージを入力…" required><button class="btn">送信</button></form></div></div>';appContent.querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>{currentChatMatch=b.dataset.select;renderChat();});$('chatForm').onsubmit=async e=>{e.preventDefault();const body=$('chatInput').value.trim();if(!body)return;const {error}=await client.from('messages').insert({match_id:selected.id,sender_id:currentUser.id,body});if(error){message('送信できませんでした：'+error.message,'err');return;}renderChat();};}
 
