@@ -233,7 +233,8 @@ async function loadMembers(){
  const {data:blockedBy}=await client.from('user_blocks').select('blocker_id').eq('blocked_user_id',currentUser.id);
  const hidden=new Set([...(blocks||[]).map(x=>x.blocked_user_id),...(blockedBy||[]).map(x=>x.blocker_id)]);
  memberCache=(data||[]).filter(p=>!hidden.has(p.user_id));
- renderMembers();
+ // 初回ログイン時も「相手を探す」タブのDOMを必ず生成してからカードを描画する
+ await loadTab('discover');
 }
 function renderMembers(){
  const q=($('searchMembers')?.value||'').trim().toLowerCase(),area=$('filterArea')?.value||'',purpose=$('filterPurpose')?.value||'';
