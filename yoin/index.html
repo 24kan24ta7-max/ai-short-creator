@@ -238,9 +238,17 @@ async function loadMembers(){
 }
 function renderMembers(){
  const q=($('searchMembers')?.value||'').trim().toLowerCase(),area=$('filterArea')?.value||'',purpose=$('filterPurpose')?.value||'';
- const list=memberCache.filter(p=>(!area||p.area===area)&&(!purpose||p.intention===purpose)&&(!q||[p.nickname,p.bio,p.area,...(p.interests||[])].join(' ').toLowerCase().includes(q)));
+ const demoMembers=[
+  {user_id:'demo-1',nickname:'あおい',age:24,area:'中部',gender:'女性',intention:'chat_first',bio:'休日はカフェ巡りと映画。まずは気軽にお話しできたら嬉しいです。',interests:['カフェ','映画','旅行'],demo:true},
+  {user_id:'demo-2',nickname:'りな',age:22,area:'関東',gender:'女性',intention:'ongoing',bio:'美味しいものを食べることが好き。自然体でいられる関係が理想です。',interests:['料理','音楽','散歩'],demo:true},
+  {user_id:'demo-3',nickname:'ゆう',age:26,area:'関西',gender:'男性',intention:'either',bio:'新しい場所に出かけるのが好きです。おすすめを交換しましょう。',interests:['旅行','カメラ','コーヒー'],demo:true}
+ ];
+ const source=memberCache.length?memberCache:demoMembers;
+ const list=source.filter(p=>(!area||p.area===area)&&(!purpose||p.intention===purpose)&&(!q||[p.nickname,p.bio,p.area,...(p.interests||[])].join(' ').toLowerCase().includes(q)));
  const target=$('discoverResults')||appContent;
- if(!list.length){target.innerHTML='<div class="app-empty">表示できる相手がいません。検索条件を変えてみてください。</div>';return;}
+ if(!list.length){target.innerHTML='<div class="app-empty">条件に合う相手はいません。検索条件を変えてみてください。</div>';return;}
+ const isDemo=!memberCache.length;
+ if(isDemo)target.dataset.demo='true';else delete target.dataset.demo;
  let index=0;
  function draw(){
   if(index>=list.length){target.innerHTML='<div class="app-empty"><b>今日はここまで！</b><p>表示できるプロフィールをすべて確認しました。</p><button class="mini-btn" id="swipeRestart">最初から見る</button></div>';target.querySelector('#swipeRestart').onclick=()=>{index=0;draw();};return;}
@@ -248,10 +256,10 @@ function renderMembers(){
   const card=x=>'<article class="swipe-card" data-swipe-id="'+x.user_id+'"><div class="swipe-photo">'+(x.avatar_url?'<img src="'+esc(x.avatar_url)+'" alt="">':esc((x.nickname||'Y').slice(0,1)))+'</div><div class="swipe-info"><h3>'+esc(x.nickname||'ユーザー')+' <small>'+esc(x.age||'')+'歳</small></h3><p>'+esc(x.area||'エリア未設定')+' ・ '+esc(x.gender||'')+'</p><span class="pill">'+esc(purposeText(x.intention))+'</span><p>'+esc(x.bio||'自己紹介はまだありません。')+'</p><p>'+esc((x.interests||[]).slice(0,5).join(' ・ '))+'</p></div></article>';
   target.innerHTML='<div class="swipe-stage">'+(next?'<article class="swipe-card" style="transform:translateY(10px) scale(.96);opacity:.65">'+esc(next.nickname||'次の相手')+'</article>':'')+card(p)+'</div><div class="swipe-actions"><button type="button" id="swipePass" aria-label="スキップ">×</button><button type="button" class="swipe-like" id="swipeLike" aria-label="いいね">♡</button><button type="button" id="swipeDetail" aria-label="詳細">i</button></div><div class="swipe-hint">カードを左右にスワイプして相手を選べます</div>';
   const active=target.querySelector('[data-swipe-id]');
-  const finish=async liked=>{if(liked)await sendLike(p.user_id,target.querySelector('#swipeLike'));index++;draw();};
+  const finish=async liked=>{if(liked&&!p.demo)await sendLike(p.user_id,target.querySelector('#swipeLike'));else if(liked&&p.demo)message('これはデモプロフィールです。いいねは送信されません。');index++;draw();};
   target.querySelector('#swipePass').onclick=()=>finish(false);
   target.querySelector('#swipeLike').onclick=()=>finish(true);
-  target.querySelector('#swipeDetail').onclick=()=>showProfile(p.user_id);
+  target.querySelector('#swipeDetail').onclick=()=>{if(p.demo){message('デモプロフィールです。実際の会員情報ではありません。');return;}showProfile(p.user_id);};
   let sx=0,dx=0,dy=0,drag=false;
   active.addEventListener('pointerdown',e=>{sx=e.clientX;dx=0;dy=0;drag=true;active.classList.add('dragging');active.setPointerCapture(e.pointerId);});
   active.addEventListener('pointermove',e=>{if(!drag)return;dx=e.clientX-sx;dy=e.clientY;active.style.transform='translate('+dx+'px,'+(dy*.15)+'px) rotate('+(dx*.045)+'deg)';});
