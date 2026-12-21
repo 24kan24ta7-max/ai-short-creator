@@ -103,7 +103,39 @@ section{padding:58px 0}.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:28
  .yoin-person-avatar{width:58px;height:58px;flex-basis:58px}
  .yoin-person-actions{margin-top:8px}
 }
-</style></head>
+
+/* Distinct navigation and section layouts */
+#memberArea .app-tabs button{display:flex;align-items:center;gap:12px;text-align:left}
+#memberArea .app-tabs button>span:last-child{display:grid;gap:1px}
+#memberArea .app-tabs button b{font-size:14px}
+#memberArea .app-tabs button small{font-size:10px;font-weight:500;opacity:.72}
+#memberArea .app-tabs button.active small{opacity:.9}
+#memberArea .nav-symbol{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;background:#fff;color:var(--wine);font-size:20px}
+#memberArea .app-tabs button.active .nav-symbol{background:rgba(255,255,255,.18);color:white}
+#memberArea .section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px}
+#memberArea .section-heading h3{margin:0;font-size:25px}
+#memberArea .section-heading p{margin:4px 0 0;font-size:13px}
+#memberArea .section-count{background:#f7eee7;color:var(--wine);padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+#memberArea .subnav{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:12px 0 20px}
+#memberArea .subnav button{border:0;background:transparent;padding:12px 16px;color:var(--muted);font-weight:700;border-bottom:2px solid transparent}
+#memberArea .subnav button.active{color:var(--wine);border-color:var(--wine)}
+#memberArea .notice-row{display:flex;gap:14px;align-items:flex-start;padding:18px;border-bottom:1px solid var(--line)}
+#memberArea .notice-icon{width:42px;height:42px;border-radius:13px;background:#f7eee7;color:var(--wine);display:grid;place-items:center;font-size:20px;flex:0 0 42px}
+#memberArea .notice-row p{margin:3px 0;font-size:13px}
+#memberArea .notice-row time{font-size:11px;color:#998b89}
+#memberArea .saved-row{display:flex;align-items:center;gap:15px;padding:16px;border:1px solid var(--line);border-radius:15px;background:white;margin:10px 0}
+#memberArea .saved-row .yoin-person-avatar{width:62px;height:62px;flex-basis:62px}
+#memberArea .saved-row .saved-info{flex:1;min-width:0}
+#memberArea .saved-info b{display:block}
+#memberArea .saved-info small{color:var(--muted)}
+@media(max-width:720px){
+ #memberArea .app-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #memberArea .app-tabs button{justify-content:flex-start;text-align:left;gap:8px;padding:10px 8px}
+ #memberArea .app-tabs button small{display:none}
+ #memberArea .nav-symbol{width:30px;height:30px;flex-basis:30px}
+ #memberArea .section-heading h3{font-size:21px}
+ #memberArea .section-heading{align-items:center}
+}</style></head>
 <body>
 <header><div class="logo">YOIN</div><nav><a href="#concept">コンセプト</a><a href="#安心">安心への取り組み</a><a href="#faq">FAQ</a></nav><span class="muted">Meet with intention.</span></header>
 <div class="hero"><div class="wrap"><div class="eyebrow">YOUR PACE, YOUR CONNECTION</div><h1>出会いに、余白と<br>自分らしさを。</h1><p>誰かに合わせすぎなくていい。<br>自分の希望を大切にしながら、自然体でつながるための場所。</p><div class="hero-actions"><a href="#register"><button class="btn" type="button">YOINをはじめる</button></a><a href="#concept"><button class="btn secondary" type="button">YOINについて</button></a></div></div></div>
@@ -127,8 +159,14 @@ section{padding:58px 0}.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:28
 </div>
 <div id="memberArea" hidden><div class="member-top"><div><div class="eyebrow">YOUR ACCOUNT</div><h2 style="margin:4px 0">マイページ</h2><p class="muted" style="margin:0">あなたらしいプロフィールを整えましょう。</p></div><button id="logout" class="switch" type="button">ログアウト</button></div><div class="profile-layout"><div><div class="profile-preview"><div class="avatar" id="previewAvatar">Y</div><p class="preview-name" id="previewName">ニックネーム</p><p class="preview-meta" id="previewMeta">年齢・活動エリア</p><p id="previewPurpose" class="preview-meta">希望する関係性</p></div><div class="small-card" style="margin-top:14px"><b>プロフィール完成度</b><div class="progress-track"><div class="progress-fill" id="profileProgress"></div></div><span class="muted" id="profileProgressText">0% 完了</span></div></div><div class="card"><h3 style="margin-top:0">プロフィールを編集</h3><p class="muted">入力した内容はあなたのプロフィールとして保存されます。</p><form id="profileForm"><div class="field"><label for="profileNickname">ニックネーム</label><input id="profileNickname" maxlength="20" required></div><div class="field"><label for="profileAge">年齢</label><input id="profileAge" type="number" min="18" max="99" required></div><div class="field"><label for="profileArea">活動エリア</label><select id="profileArea" required><option value="">選択してください</option><option>北海道・東北</option><option>関東</option><option>中部</option><option>関西</option><option>中国・四国</option><option>九州・沖縄</option></select></div><div class="field"><label for="profilePurpose">希望する関係性</label><select id="profilePurpose" required><option value="">選択してください</option><option value="chat_first">まずは会話から</option><option value="one_time">一度きりの出会い</option><option value="ongoing">継続的な関係</option><option value="either">どちらでも</option></select></div><div class="field"><label for="profileGender">性別（任意）</label><select id="profileGender"><option value="">回答しない</option><option>女性</option><option>男性</option><option>その他</option></select></div><div class="field"><label for="profileBio">自己紹介</label><textarea id="profileBio" maxlength="500" rows="4" placeholder="好きなことや、どんな時間を過ごしたいかなど"></textarea><small class="muted">500文字以内</small></div><div class="field"><label for="profileInterests">好きなこと・趣味（カンマ区切り）</label><input id="profileInterests" maxlength="200" placeholder="旅行, カフェ, 映画"></div><button class="btn" id="saveProfile" type="submit">プロフィールを保存</button></form></div></div>
 <div class="app-shell" id="yoinApp">
- <div class="app-tabs" role="tablist">
-  <button class="active" data-tab="discover">相手を探す</button><button data-tab="likes">いいね</button><button data-tab="matches">マッチング</button><button data-tab="messages">メッセージ</button><button data-tab="favorites">お気に入り</button><button data-tab="views">足あと</button><button data-tab="notifications">通知</button>
+ <div class="app-tabs" role="tablist" aria-label="メインメニュー">
+  <button class="active" data-tab="discover"><span class="nav-symbol">⌕</span><span><b>相手を探す</b><small>新しい出会いを見つける</small></span></button>
+  <button data-tab="likes"><span class="nav-symbol">♡</span><span><b>いいね</b><small>届いた・送った反応</small></span></button>
+  <button data-tab="matches"><span class="nav-symbol">✦</span><span><b>マッチング</b><small>つながった相手</small></span></button>
+  <button data-tab="messages"><span class="nav-symbol">▤</span><span><b>メッセージ</b><small>会話を続ける</small></span></button>
+  <button data-tab="favorites"><span class="nav-symbol">☆</span><span><b>お気に入り</b><small>あとで見返す相手</small></span></button>
+  <button data-tab="views"><span class="nav-symbol">◉</span><span><b>足あと</b><small>プロフィールを見た人</small></span></button>
+  <button data-tab="notifications"><span class="nav-symbol">♧</span><span><b>お知らせ</b><small>YOINからの更新</small></span></button>
  </div>
  <div class="app-panel" id="appPanel"><h3>あなたに合う人を探す</h3><p class="muted">プロフィールを見て、気になる相手にいいねを送ってみましょう。</p>
  <div class="app-toolbar"><input id="searchMembers" placeholder="ニックネーム・自己紹介で検索"><select id="filterArea"><option value="">すべてのエリア</option><option>北海道・東北</option><option>関東</option><option>中部</option><option>関西</option><option>中国・四国</option><option>九州・沖縄</option></select><select id="filterPurpose"><option value="">すべての目的</option><option value="chat_first">まずは会話から</option><option value="one_time">一度きりの出会い</option><option value="ongoing">継続的な関係</option><option value="either">どちらでも</option></select></div>
@@ -210,12 +248,42 @@ async function sendLike(id,btn){btn.disabled=true;const {error}=await client.fro
 async function toggleFavorite(id,btn){const {data}=await client.from('favorites').select('user_id').eq('user_id',currentUser.id).eq('favorite_user_id',id).maybeSingle();if(data){const {error}=await client.from('favorites').delete().eq('user_id',currentUser.id).eq('favorite_user_id',id);if(!error)btn.textContent='☆ 保存';}else{const {error}=await client.from('favorites').insert({user_id:currentUser.id,favorite_user_id:id});if(!error)btn.textContent='★ 保存済み';else message(error.message,'err');}}
 async function showProfile(id){const p=memberCache.find(x=>x.user_id===id);if(!p)return;await client.from('profile_views').insert({viewer_id:currentUser.id,viewed_user_id:id});appContent.innerHTML='<button class="mini-btn" id="backMembers">← 一覧に戻る</button><div class="small-card" style="margin-top:14px"><div class="member-cover" style="border-radius:12px">'+(p.avatar_url?'<img src="'+esc(p.avatar_url)+'" style="width:100%;height:100%;object-fit:cover">':esc((p.nickname||'Y').slice(0,1)))+'</div><h2>'+esc(p.nickname)+' ・ '+esc(p.age)+'歳</h2><p>'+esc(p.area)+' / '+esc(p.gender||'')+'</p><span class="pill">'+esc(purposeText(p.intention))+'</span><h3>自己紹介</h3><p>'+esc(p.bio||'まだ登録されていません。')+'</p><h3>好きなこと</h3><p>'+esc((p.interests||[]).join(' ・ ')||'未登録')+'</p><button class="btn" id="detailLike">♡ いいねを送る</button><button class="mini-btn" id="detailBlock">ブロック</button><button class="mini-btn" id="detailReport">通報</button></div>';$('backMembers').onclick=renderMembers;$('detailLike').onclick=()=>sendLike(id,$('detailLike'));$('detailBlock').onclick=async()=>{if(!confirm('このユーザーをブロックしますか？'))return;const {error}=await client.from('user_blocks').insert({blocker_id:currentUser.id,blocked_user_id:id});if(error)message(error.message,'err');else{message('ブロックしました。');loadMembers();}};$('detailReport').onclick=async()=>{const category=prompt('通報理由を入力（harassment / fake_profile / threats / image_misuse / underage / other）','other');if(!category)return;const {error}=await client.from('safety_reports').insert({reporter_id:currentUser.id,reported_user_id:id,category,details:''});if(error)message('通報できませんでした：'+error.message,'err');else message('通報を受け付けました。運営確認体制は開発中です。');};}
 async function loadTab(tab){
- if(tab==='discover'){renderMembers();return;}
- if(tab==='likes'){const {data,error}=await client.from('likes').select('from_user_id,created_at').eq('to_user_id',currentUser.id).order('created_at',{ascending:false});if(error){appContent.innerHTML='<div class="app-empty">'+esc(error.message)+'</div>';return;}renderPeople(data||[],'あなたにいいねを送った人');return;}
- if(tab==='matches'||tab==='messages'){const {data,error}=await client.from('matches').select('id,user_one_id,user_two_id,created_at').order('created_at',{ascending:false});if(error){appContent.innerHTML='<div class="app-empty">'+esc(error.message)+'</div>';return;}matchCache=data||[];if(tab==='matches'){renderMatchCards();return;}renderChat();}
- if(tab==='favorites'){const {data,error}=await client.from('favorites').select('favorite_user_id,created_at').eq('user_id',currentUser.id);if(error){appContent.innerHTML='<div class="app-empty">'+esc(error.message)+'</div>';return;}renderPeople((data||[]).map(x=>({from_user_id:x.favorite_user_id})),'お気に入り');}
- if(tab==='views'){const {data,error}=await client.from('profile_views').select('viewer_id,created_at').eq('viewed_user_id',currentUser.id).order('created_at',{ascending:false}).limit(100);if(error){appContent.innerHTML='<div class="app-empty">'+esc(error.message)+'</div>';return;}renderPeople(data||[],'あなたのプロフィールを見た人');}
- if(tab==='notifications'){const {data,error}=await client.from('notifications').select('id,actor_id,kind,created_at,read_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(100);if(error){appContent.innerHTML='<div class="app-empty">'+esc(error.message)+'</div>';return;}appContent.innerHTML='<h3>通知</h3>'+(data||[]).map(n=>'<div class="small-card" style="margin:8px 0"><b>'+({like:'いいねが届きました',match:'マッチングしました',message:'新しいメッセージ'}[n.kind]||'お知らせ')+'</b><p>'+new Date(n.created_at).toLocaleString('ja-JP')+'</p></div>').join('')||'<div class="app-empty">通知はまだありません。</div>';await client.from('notifications').update({read_at:new Date().toISOString()}).eq('user_id',currentUser.id).is('read_at',null);}
+ const heading=(title,desc,count)=>'<div class="section-heading"><div><h3>'+title+'</h3><p>'+desc+'</p></div>'+(count!==undefined?'<span class="section-count">'+count+'</span>':'')+'</div>';
+ if(tab==='discover'){appContent.innerHTML=heading('相手を探す','条件を選んで、気になるプロフィールを見つけましょう。',memberCache.length+'人')+'<div class="app-toolbar"><input id="searchMembers" placeholder="名前・自己紹介・趣味で検索"><select id="filterArea"><option value="">すべてのエリア</option><option>北海道・東北</option><option>関東</option><option>中部</option><option>関西</option><option>中国・四国</option><option>九州・沖縄</option></select><select id="filterPurpose"><option value="">すべての目的</option><option value="chat_first">まずは会話から</option><option value="one_time">一度きりの出会い</option><option value="ongoing">継続的な関係</option><option value="either">どちらでも</option></select></div><div id="discoverResults"></div>'; $('searchMembers').addEventListener('input',renderMembers);$('filterArea').addEventListener('change',renderMembers);$('filterPurpose').addEventListener('change',renderMembers);renderMembers();return;}
+ if(tab==='likes'){
+  const [received,sent]=await Promise.all([client.from('likes').select('from_user_id,created_at').eq('to_user_id',currentUser.id).order('created_at',{ascending:false}),client.from('likes').select('to_user_id,created_at').eq('from_user_id',currentUser.id).order('created_at',{ascending:false})]);
+  if(received.error||sent.error){appContent.innerHTML='<div class="app-empty">いいね情報を読み込めませんでした。</div>';return;}
+  const incoming=received.data||[],outgoing=sent.data||[];
+  appContent.innerHTML=heading('いいね','あなたに届いた反応と、送ったいいねを確認できます。',incoming.length+'件 届いています')+'<div class="subnav"><button class="active" data-likes-view="received">届いたいいね <b>'+incoming.length+'</b></button><button data-likes-view="sent">送ったいいね <b>'+outgoing.length+'</b></button></div><div id="likesResults"></div>';
+  const draw=mode=>{const rows=mode==='received'?incoming:outgoing;renderPeople(rows.map(x=>({from_user_id:mode==='received'?x.from_user_id:x.to_user_id})),mode==='received'?'あなたにいいねを送った人':'あなたがいいねを送った人');};
+  appContent.querySelectorAll('[data-likes-view]').forEach(b=>b.onclick=()=>{appContent.querySelectorAll('[data-likes-view]').forEach(x=>x.classList.toggle('active',x===b));draw(b.dataset.likesView);});draw('received');return;
+ }
+ if(tab==='matches'||tab==='messages'){
+  const {data,error}=await client.from('matches').select('id,user_one_id,user_two_id,created_at').order('created_at',{ascending:false});
+  if(error){appContent.innerHTML='<div class="app-empty">'+esc(error.message)+'</div>';return;}matchCache=data||[];
+  if(tab==='matches'){renderMatchCards();return;}renderChat();return;
+ }
+ if(tab==='favorites'){
+  const {data,error}=await client.from('favorites').select('favorite_user_id,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false});
+  if(error){appContent.innerHTML='<div class="app-empty">'+esc(error.message)+'</div>';return;}
+  const people=(data||[]).map(x=>memberCache.find(p=>p.user_id===x.favorite_user_id)).filter(Boolean);
+  appContent.innerHTML=heading('お気に入り','気になった相手を保存して、いつでも見返せます。',people.length+'人')+(people.length?people.map(p=>'<div class="saved-row"><div class="yoin-person-avatar">'+(p.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="">':esc((p.nickname||'Y').slice(0,1)))+'</div><div class="saved-info"><b>'+esc(p.nickname)+' ・ '+esc(p.age)+'歳</b><small>'+esc(p.area||'')+' / '+esc(purposeText(p.intention))+'</small></div><button class="mini-btn" data-open="'+p.user_id+'">見る</button><button class="mini-btn" data-unfav="'+p.user_id+'">解除</button></div>').join(''):'<div class="app-empty">保存した相手はまだいません。気になるプロフィールの「☆ 保存」から追加できます。</div>');
+  appContent.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>showProfile(b.dataset.open));appContent.querySelectorAll('[data-unfav]').forEach(b=>b.onclick=async()=>{await client.from('favorites').delete().eq('user_id',currentUser.id).eq('favorite_user_id',b.dataset.unfav);loadTab('favorites');});return;
+ }
+ if(tab==='views'){
+  const {data,error}=await client.from('profile_views').select('viewer_id,created_at').eq('viewed_user_id',currentUser.id).order('created_at',{ascending:false}).limit(100);
+  if(error){appContent.innerHTML='<div class="app-empty">'+esc(error.message)+'</div>';return;}
+  const unique=[...new Map((data||[]).map(x=>[x.viewer_id,x])).values()];
+  appContent.innerHTML=heading('足あと','あなたのプロフィールを訪れた人です。',unique.length+'人')+(unique.length?'<div class="yoin-section-note">同じ人の足あとは最新の訪問だけを表示しています。</div>':'') ;
+  if(unique.length)renderPeople(unique.map(x=>({from_user_id:x.viewer_id})),'最近あなたを見た人');else appContent.innerHTML+='<div class="app-empty">まだ足あとはありません。プロフィールを充実させると見つけてもらいやすくなります。</div>';return;
+ }
+ if(tab==='notifications'){
+  const {data,error}=await client.from('notifications').select('id,actor_id,kind,created_at,read_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(100);
+  if(error){appContent.innerHTML='<div class="app-empty">'+esc(error.message)+'</div>';return;}
+  const rows=data||[];const labels={like:['♡','いいねが届きました'],match:['✦','マッチングしました'],message:['▤','新しいメッセージ']};
+  appContent.innerHTML=heading('お知らせ','いいね・マッチング・メッセージの更新をまとめています。',rows.filter(x=>!x.read_at).length+'件 未読')+(rows.length?rows.map(n=>{const v=labels[n.kind]||['♧','お知らせ'];return '<div class="notice-row"><div class="notice-icon">'+v[0]+'</div><div><b>'+v[1]+'</b><p>'+new Date(n.created_at).toLocaleString('ja-JP')+'</p><time>'+(n.read_at?'確認済み':'未確認')+'</time></div></div>';}).join(''):'<div class="app-empty">新しいお知らせはありません。</div>');
+  if(rows.some(x=>!x.read_at))await client.from('notifications').update({read_at:new Date().toISOString()}).eq('user_id',currentUser.id).is('read_at',null);return;
+ }
 }
 function renderPeople(rows,title){const ids=[...new Set(rows.map(x=>x.from_user_id))];const people=ids.map(id=>memberCache.find(p=>p.user_id===id)).filter(Boolean);appContent.innerHTML='<h3>'+title+'</h3><p class="yoin-section-note">一人ずつプロフィールを確認できます。気になる相手にはここからアクションできます。</p>'+(people.length?people.map(p=>'<article class="yoin-person-row"><div class="yoin-person-avatar">'+(p.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="">':esc((p.nickname||'Y').slice(0,1)))+'</div><div class="yoin-person-info"><h4>'+esc(p.nickname||'ユーザー')+' ・ '+esc(p.age||'')+'歳</h4><p>'+esc(p.area||'エリア未設定')+' ・ '+esc(purposeText(p.intention))+'</p><p>'+esc((p.bio||'自己紹介はまだありません。').slice(0,90))+'</p><div class="yoin-person-actions"><button class="mini-btn" data-open="'+p.user_id+'">プロフィールを見る</button><button class="mini-btn" data-likeback="'+p.user_id+'">♡ いいねを返す</button></div></div></article>').join(''):'<div class="app-empty">まだありません。相手からいいねや足あとが届くと、ここに表示されます。</div>');appContent.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>showProfile(b.dataset.open));appContent.querySelectorAll('[data-likeback]').forEach(b=>b.onclick=()=>sendLike(b.dataset.likeback,b));}
 function renderMatchCards(){const cards=matchCache.map(m=>{const id=m.user_one_id===currentUser.id?m.user_two_id:m.user_one_id;const p=memberCache.find(x=>x.user_id===id);return p?'<article class="member-card"><div class="member-cover">'+esc((p.nickname||'Y').slice(0,1))+'</div><div class="member-card-body"><h3>'+esc(p.nickname)+'</h3><p>'+esc(p.area||'')+'</p><button class="btn" data-chat="'+m.id+'">メッセージする</button></div></article>':''}).join('');appContent.innerHTML='<h3>マッチング</h3>'+(cards?'<div class="member-cards">'+cards+'</div>':'<div class="app-empty">まだマッチングしていません。気になる相手にいいねを送ってみましょう。</div>');appContent.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>{switchTab('messages');currentChatMatch=b.dataset.chat;renderChat();});}
