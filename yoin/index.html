@@ -135,7 +135,7 @@ section{padding:58px 0}.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:28
  #memberArea .nav-symbol{width:30px;height:30px;flex-basis:30px}
  #memberArea .section-heading h3{font-size:21px}
  #memberArea .section-heading{align-items:center}
-}</style></head>
+}/* Swipe discovery */#memberArea .swipe-stage{position:relative;max-width:470px;height:590px;margin:18px auto 10px;touch-action:pan-y}#memberArea .swipe-card{position:absolute;inset:0;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 14px 38px rgba(48,39,42,.12);user-select:none;transition:transform .22s ease;cursor:grab}#memberArea .swipe-card.dragging{transition:none;cursor:grabbing}#memberArea .swipe-photo{height:64%;background:linear-gradient(135deg,#ead8d1,#f4eadc);display:grid;place-items:center;color:var(--wine);font:76px Georgia,serif;overflow:hidden}#memberArea .swipe-photo img{width:100%;height:100%;object-fit:cover;pointer-events:none}#memberArea .swipe-info{padding:18px 20px}#memberArea .swipe-info h3{font-size:24px;margin:0}#memberArea .swipe-info p{margin:3px 0;font-size:13px}#memberArea .swipe-actions{display:flex;justify-content:center;align-items:center;gap:22px;margin:18px auto}#memberArea .swipe-actions button{width:62px;height:62px;border-radius:50%;border:1px solid var(--line);background:white;color:var(--wine);font-size:27px;cursor:pointer}#memberArea .swipe-actions .swipe-like{background:var(--wine);color:white;width:72px;height:72px;font-size:31px}#memberArea .swipe-hint{text-align:center;font-size:12px;color:var(--muted)}@media(max-width:720px){#memberArea .swipe-stage{height:min(590px,68vh);min-height:460px}#memberArea .swipe-info{padding:14px 16px}}</style></head>
 <body>
 <header><div class="logo">YOIN</div><nav><a href="#concept">コンセプト</a><a href="#安心">安心への取り組み</a><a href="#faq">FAQ</a></nav><span class="muted">Meet with intention.</span></header>
 <div class="hero"><div class="wrap"><div class="eyebrow">YOUR PACE, YOUR CONNECTION</div><h1>出会いに、余白と<br>自分らしさを。</h1><p>誰かに合わせすぎなくていい。<br>自分の希望を大切にしながら、自然体でつながるための場所。</p><div class="hero-actions"><a href="#register"><button class="btn" type="button">YOINをはじめる</button></a><a href="#concept"><button class="btn secondary" type="button">YOINについて</button></a></div></div></div>
@@ -238,11 +238,26 @@ async function loadMembers(){
 function renderMembers(){
  const q=($('searchMembers')?.value||'').trim().toLowerCase(),area=$('filterArea')?.value||'',purpose=$('filterPurpose')?.value||'';
  const list=memberCache.filter(p=>(!area||p.area===area)&&(!purpose||p.intention===purpose)&&(!q||[p.nickname,p.bio,p.area,...(p.interests||[])].join(' ').toLowerCase().includes(q)));
- const target=$('discoverResults')||appContent;if(!list.length){target.innerHTML='<div class="app-empty">条件に合うメンバーがいません。検索条件を変えてみてください。</div>';return;}
- target.innerHTML='<div class="member-cards">'+list.map(p=>'<article class="member-card"><div class="member-cover">'+(p.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="" style="width:100%;height:100%;object-fit:cover">':esc((p.nickname||'Y').slice(0,1)))+'</div><div class="member-card-body"><h3>'+esc(p.nickname||'ユーザー')+' <small>'+esc(p.age||'')+'歳</small></h3><p>'+esc(p.area||'エリア未設定')+' ・ '+esc(p.gender||'')+'</p><span class="pill">'+esc(purposeText(p.intention))+'</span><p>'+esc(p.bio||'自己紹介はまだありません。')+'</p>'+((p.interests||[]).slice(0,4).map(i=>'<span class="pill">'+esc(i)+'</span>').join(''))+'<div class="member-actions"><button class="like-btn" data-like="'+p.user_id+'">♡ いいね</button><button data-fav="'+p.user_id+'">☆ 保存</button><button data-view="'+p.user_id+'">詳細</button></div></div></article>').join('')+'</div>';
- target.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>sendLike(b.dataset.like,b));
- target.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>toggleFavorite(b.dataset.fav,b));
- target.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>showProfile(b.dataset.view));
+ const target=$('discoverResults')||appContent;
+ if(!list.length){target.innerHTML='<div class="app-empty">表示できる相手がいません。検索条件を変えてみてください。</div>';return;}
+ let index=0;
+ function draw(){
+  if(index>=list.length){target.innerHTML='<div class="app-empty"><b>今日はここまで！</b><p>表示できるプロフィールをすべて確認しました。</p><button class="mini-btn" id="swipeRestart">最初から見る</button></div>';target.querySelector('#swipeRestart').onclick=()=>{index=0;draw();};return;}
+  const p=list[index],next=list[index+1];
+  const card=x=>'<article class="swipe-card" data-swipe-id="'+x.user_id+'"><div class="swipe-photo">'+(x.avatar_url?'<img src="'+esc(x.avatar_url)+'" alt="">':esc((x.nickname||'Y').slice(0,1)))+'</div><div class="swipe-info"><h3>'+esc(x.nickname||'ユーザー')+' <small>'+esc(x.age||'')+'歳</small></h3><p>'+esc(x.area||'エリア未設定')+' ・ '+esc(x.gender||'')+'</p><span class="pill">'+esc(purposeText(x.intention))+'</span><p>'+esc(x.bio||'自己紹介はまだありません。')+'</p><p>'+esc((x.interests||[]).slice(0,5).join(' ・ '))+'</p></div></article>';
+  target.innerHTML='<div class="swipe-stage">'+(next?'<article class="swipe-card" style="transform:translateY(10px) scale(.96);opacity:.65">'+esc(next.nickname||'次の相手')+'</article>':'')+card(p)+'</div><div class="swipe-actions"><button type="button" id="swipePass" aria-label="スキップ">×</button><button type="button" class="swipe-like" id="swipeLike" aria-label="いいね">♡</button><button type="button" id="swipeDetail" aria-label="詳細">i</button></div><div class="swipe-hint">カードを左右にスワイプして相手を選べます</div>';
+  const active=target.querySelector('[data-swipe-id]');
+  const finish=async liked=>{if(liked)await sendLike(p.user_id,target.querySelector('#swipeLike'));index++;draw();};
+  target.querySelector('#swipePass').onclick=()=>finish(false);
+  target.querySelector('#swipeLike').onclick=()=>finish(true);
+  target.querySelector('#swipeDetail').onclick=()=>showProfile(p.user_id);
+  let sx=0,dx=0,dy=0,drag=false;
+  active.addEventListener('pointerdown',e=>{sx=e.clientX;dx=0;dy=0;drag=true;active.classList.add('dragging');active.setPointerCapture(e.pointerId);});
+  active.addEventListener('pointermove',e=>{if(!drag)return;dx=e.clientX-sx;dy=e.clientY;active.style.transform='translate('+dx+'px,'+(dy*.15)+'px) rotate('+(dx*.045)+'deg)';});
+  active.addEventListener('pointerup',()=>{if(!drag)return;drag=false;active.classList.remove('dragging');if(Math.abs(dx)>95)finish(dx>0);else active.style.transform='translate(0,0)';});
+  active.addEventListener('pointercancel',()=>{drag=false;active.style.transform='translate(0,0)';});
+ }
+ draw();
 }
 async function sendLike(id,btn){btn.disabled=true;const {error}=await client.from('likes').insert({from_user_id:currentUser.id,to_user_id:id});if(error&&error.code!=='23505'){message('いいねを送れませんでした：'+error.message,'err');btn.disabled=false;return;}message('いいねを送りました。相手からもいいねが届くとマッチングします。');btn.textContent='✓ 送信済み';}
 async function toggleFavorite(id,btn){const {data}=await client.from('favorites').select('user_id').eq('user_id',currentUser.id).eq('favorite_user_id',id).maybeSingle();if(data){const {error}=await client.from('favorites').delete().eq('user_id',currentUser.id).eq('favorite_user_id',id);if(!error)btn.textContent='☆ 保存';}else{const {error}=await client.from('favorites').insert({user_id:currentUser.id,favorite_user_id:id});if(!error)btn.textContent='★ 保存済み';else message(error.message,'err');}}
